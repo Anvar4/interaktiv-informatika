@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# Interaktiv Informatika Taʼlim Platformasi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Informatika darslarini interaktiv oʻtish uchun veb-platforma. Oʻquvchi darsni oʻqiydi, topshiriq va test ishlaydi, natijasini kuzatadi. Bitiruv malakaviy ishi (BMI) doirasida ishlab chiqilgan.
 
-Currently, two official plugins are available:
+> Loyiha demo rejimida ishlaydi: server yoʻq, barcha maʼlumot brauzerning `localStorage` xotirasida saqlanadi. Haqiqiy parol kiritmang.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Imkoniyatlar
 
-## React Compiler
+- **8 ta dars**: axborot jarayonlari, kompyuter qurilmalari, algoritmlar, dasturlash, maʼlumotlar bazasi, tarmoqlar, kiberxavfsizlik va sunʼiy intellekt
+- **20 ta topshiriq**: test, moslashtirish, boʻsh joyni toʻldirish, tartiblash, toʻgʻri/notoʻgʻri
+- **6 ta mavzu testi**: jami 50 ta savol, vaqt chegarasi va izohli natija bilan
+- **Uchta rol**: oʻquvchi, oʻqituvchi va administrator panellari
+- Shaxsiy kabinet, natijalar statistikasi va tungi rejim
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Texnologiyalar
 
-## Expanding the ESLint configuration
+React 19, TypeScript, Vite, Tailwind CSS, Radix UI, React Router, Recharts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Ishga tushirish
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/Anvar4/interaktiv-informatika.git
+cd interaktiv-informatika
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Boshqa buyruqlar:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Buyruq | Vazifasi |
+|---|---|
+| `npm run build` | Tiplarni tekshiradi va `dist/` ga yigʻadi |
+| `npm run preview` | Yigʻilgan versiyani koʻrsatadi |
+| `npm run lint` | ESLint tekshiruvi |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Demo hisoblar
+
+| Rol | Email |
+|---|---|
+| Oʻquvchi | `student@demo.uz` |
+| Oʻqituvchi | `teacher@demo.uz` |
+| Administrator | `admin@demo.uz` |
+
+Demo parol `src/data/users.ts` faylida (`DEMO_PASSWORD`).
+
+## Tuzilishi
+
+```text
+src/
+|- components/layout/   # Navbar va Footer
+|- context/             # Kirish holati va mavzu (AuthContext, AppContext)
+|- data/                # Darslar, topshiriqlar, testlar, demo hisoblar
+|- hooks/               # Oʻquvchi natijalarini saqlash (useProgress)
+|- pages/               # Sahifalar
+|- types/               # Umumiy TypeScript tiplari
 ```
+
+Yangi dars, topshiriq yoki savol qoʻshish uchun `src/data/` ichidagi mos faylni tahrirlang.
